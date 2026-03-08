@@ -38,6 +38,11 @@ export class Transaction {
   }
   private calculateDiscount(): number {
     const total = this.calculatePart() + this.calculateServ();
+    return (total * this.transaction.discount) / 100;
+  }
+
+  private calculateTax(): number {
+    const total = this.calculatePart() + this.calculateServ();
     return (total * this.transaction.tax) / 100;
   }
 
@@ -46,8 +51,8 @@ export class Transaction {
     const totalPart = this.calculatePart();
     const amount = totalServ + totalPart;
     const amountDiscount = this.calculateDiscount();
-    const amountTax = 0;
-    const finalAmount = amount - amountDiscount;
+    const amountTax = this.calculateTax();
+    const finalAmount = amount - amountDiscount + amountTax;
 
     return {
       ...this.transaction,
